@@ -1,0 +1,226 @@
+body {
+    margin: 0px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: aliceblue;
+    transition: 2s;
+    
+}
+.container {
+    text-align: center;
+}
+h1 {
+    color: rgb(48, 51, 74);
+    font-family:system-ui, '-apple-system', linkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+.lalab {
+    width: 500px;
+    height: 260px;
+    border-radius: 130px; 
+    background-color: rgb(166, 155, 163);
+    overflow: hidden;
+    z-index: 0;
+}
+.mayden1 {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    top:50%;
+    left: 50%;
+    transform: translate(-50%, -46%); 
+    z-index: 1;
+    opacity: 70%;
+    transition-duration: 2s;
+   
+}
+.may1 {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    top:-140%;
+    left: 50%;
+    transform: translate(-50%, -46%); 
+    z-index: 1;
+    opacity: 0%;
+    transition-duration: 2s;
+}
+.input {
+/* để ẩn cái check box đi nhưng check box vẫn có thể thay đổi khi nhấn bào label*/
+ visibility: hidden;
+}
+.label1 {
+    position: absolute;
+    /*tại vì mình bỏ label trong body nên phải thêm 
+    position: absolute để hiện thị width và height*/
+    margin: 70px 130px; /* (260-120)/2 (500-240)/2*/
+    width: 240px;
+    height: 120px;
+    background-color: rgb(102, 119, 133);
+    border-radius: 60px; 
+    transition-property: background-color;
+    transition-duration: 2s;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 2;
+} 
+   
+    
+
+.circle {
+    width: 100px;
+    height: 100px;
+    background-color: rgb(113, 134, 157);
+    border-radius: 50%;
+
+    position: relative;
+    left:5px;
+    top:10px; /*tính (40-30)/2 */
+
+    animation: NutOff 0.8s linear forwards;
+    transition-property: background-color;
+    transition-duration: 2s;
+}
+.sun {
+    width: 140px;
+    height: 128px;
+    position: relative;
+    left: 51.5%;
+    top: 51.5%;
+    transform: translate(-50%, -50%);
+    transition-duration: 1s;
+    opacity: 0%;
+}
+.moon {
+    width: 140px;
+    height: 140px;
+    position: relative;
+    left: 50%;
+    top: -85%;
+    transform: translate(-50%, -50%);
+    transition-duration: 1s;
+}
+.may {
+    width: 210px;
+    height: 210px;
+    position: relative;
+    left: 30%;
+    top: -100%;
+
+    animation: NutOfftruot 2s linear forwards;
+    transform: translate(-50%, -50%);
+    transition-duration: 2s;
+    opacity: 0%;
+}
+.mayden {
+    width: 210px;
+    height: 210px;
+    position: relative;
+    left: 70%;
+    top: -285%;
+
+    animation: NutOfftruotmaydenbe 1s linear forwards;
+    transform: translate(-50%, -50%);
+    transition-duration: 2s;
+}
+.input:checked + .lalab .label1 {
+    background-color: rgb(194, 160, 179);
+    transition-property: background-color;
+    transition-duration: 2s;
+
+}
+.input:checked + .lalab .label1 .circle {
+    background-color: rgb(243, 152, 7);
+    animation: NutOn 0.8s linear forwards;
+    transition-property: background-color;
+    transition-duration: 2s;
+}
+
+.input:checked + .lalab .label1 .sun {
+    opacity: 100%;
+    transition-duration: 1s;
+}
+
+.input:checked + .lalab .label1 .moon {
+    opacity: 0%;
+    transition-duration: 1s;
+}
+.input:checked + .lalab .label1 .may {
+    opacity: 100%;
+    transition-duration: 2s;
+    animation: NutOntruot 0.8s linear forwards;
+}
+.input:checked + .lalab .label1 .mayden {
+    opacity: 0%;
+    transition-duration: 2s;
+    animation: NutOntruotmaydenbe 4s linear forwards;
+}
+.input:checked + .lalab {
+    background-color: rgb(155, 179, 208);
+    transition-duration: 2s;
+}
+
+.input:checked + .lalab  .may1 {
+    opacity: 70%;
+    transition-duration: 2s;
+}
+.input:checked + .lalab .mayden1 {
+    opacity: 0%;
+    transition-duration: 2s;
+  
+}
+
+
+
+@keyframes NutOn {
+    0% {
+        transform: translateX(0px);
+    }
+    100% {
+        transform: translateX(130px); /*80-30-3-3= 44*/
+    }
+}
+
+@keyframes NutOff {
+    0% {
+        transform: translateX(130px);
+    }
+    100% {
+        transform: translateX(0px); /*80-30-3-3= 44*/
+    }
+}
+@keyframes NutOntruot {
+    0% {
+        transform: translateX(-200px);
+    }
+    100% {
+        transform: translateX(-120px); /*80-30-3-3= 44*/
+    }
+}
+@keyframes NutOfftruot {
+    0% {
+        transform: translateX(-120px);
+    }
+    100% {
+        transform: translateX(-200px); /*80-30-3-3= 44*/
+    }
+}
+@keyframes NutOfftruotmaydenbe {
+    0% {
+        transform: translateX(200px);
+    }
+    100% {
+        transform: translateX(-120px); /*80-30-3-3= 44*/
+    }
+}
+@keyframes NutOntruotmaydenbe {
+    0% {
+        transform: translateX(-120px);
+    }
+    100% {
+        transform: translateX(200px); /*80-30-3-3= 44*/
+    }
+}
